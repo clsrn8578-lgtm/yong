@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - Home</title>
+    <style>
+        /* 기본 스타일 리셋 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f; /* 아주 어두운 회색 */
+            color: #ffffff;
+            overflow: hidden; /* 배경 효과를 위해 스크롤 방지 */
+            height: 100vh;
+        }
+
+        /* 올리브 포인트 컬러 변수 */
+        :root {
+            --point-color: #808000;
+            --point-light: #AABB66;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #888;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--point-light);
+        }
+
+        /* 현재 페이지 표시 (Home) */
+        nav ul li a.active {
+            color: var(--point-color);
+            border-bottom: 2px solid var(--point-color);
+            padding-bottom: 5px;
+        }
+
+        /* 인터랙티브 배경 (움직이는 원형 오브젝트) */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px); /* 몽환적인 느낌을 위해 블러 처리 */
+            opacity: 0.5;
+        }
+
+        /* 메인 컨텐츠 레이아웃 */
+        main {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            z-index: 1;
+        }
+
+        /* 인물 사진 배치 */
+        .profile-img-area {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .profile-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .profile-img-area:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 타이핑 텍스트 영역 */
+        .text-area {
+            max-width: 600px;
+        }
+
+        .text-area h1 {
+            font-size: 2.5rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .text-area span {
+            color: var(--point-light);
+        }
+
+        #typing-text {
+            border-right: 3px solid var(--point-color);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .slogan-sub {
+            color: #aaa;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="works.html">Works</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="profile-img-area">
+                <img src="kim-mirae.png" alt="김미래 프로필 사진">
+            </div>
+
+            <div class="text-area">
+                <h1>
+                    <span id="typing-text"></span>
+                </h1>
+                <p class="slogan-sub">AI와 데이터로 비즈니스의 미래를 설계합니다.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 1. 타이핑 애니메이션 효과
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재\n김미래입니다.";
+        const typingText = document.getElementById("typing-text");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                if (text.charAt(i) === "\n") {
+                    typingText.innerHTML += "<br>";
+                } else {
+                    typingText.innerHTML += text.charAt(i);
+                }
+                i++;
+                setTimeout(typeWriter, 100); // 타이핑 속도 조절
+            }
+        }
+
+        window.onload = typeWriter;
+
+        // 2. 인터랙티브 배경 효과 (Canvas)
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        let dots = [];
+        let mouse = { x: null, y: null };
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener("resize", resize);
+        window.addEventListener("mousemove", (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        resize();
+
+        class Dot {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 100 + 50;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.color = Math.random() > 0.5 ? "#808000" : "#444444";
+                this.speed = Math.random() * 2 + 1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                // 마우스와의 거리 계산
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 300) {
+                    this.x -= dx / 20;
+                    this.y -= dy / 20;
+                } else {
+                    if (this.x !== this.baseX) this.x += (this.baseX - this.x) * 0.05;
+                    if (this.y !== this.baseY) this.y += (this.baseY - this.y) * 0.05;
+                }
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 15; i++) {
+                dots.push(new Dot());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            dots.forEach(dot => {
+                dot.update();
+                dot.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - Works</title>
+    <style>
+        /* 기본 스타일 리셋 및 공통 스타일 (이전 페이지와 일관성 유지) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        :root {
+            --point-color: #808000; /* 올리브 포인트 */
+            --point-light: #AABB66;
+            --card-bg: #1a1a1a;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 1000;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #888;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--point-light);
+        }
+
+        /* 현재 페이지 표시 (Works) */
+        nav ul li a.active {
+            color: var(--point-color);
+            border-bottom: 2px solid var(--point-color);
+            padding-bottom: 5px;
+        }
+
+        /* 메인 컨텐츠 섹션 */
+        main {
+            padding: 150px 10% 100px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--point-light);
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 60px;
+        }
+
+        /* 프로젝트 카드 컨테이너 (가로 배치) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* 개별 프로젝트 카드 스타일 */
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 카드 호버 효과: 위로 뜨고 올리브 글로우 효과 */
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--point-color);
+            box-shadow: 0 10px 30px rgba(128, 128, 0, 0.2);
+        }
+
+        .category {
+            font-size: 0.8rem;
+            color: var(--point-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #eee;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 25px;
+            min-height: 50px;
+        }
+
+        /* 핵심 성과 강조 */
+        .achievement {
+            background: rgba(128, 128, 0, 0.1);
+            border-left: 3px solid var(--point-color);
+            padding: 10px 15px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .achievement span {
+            display: block;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .achievement strong {
+            font-size: 1.1rem;
+            color: var(--point-light);
+        }
+
+        /* 자세히 보기 버튼 */
+        .detail-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background-color: transparent;
+            border: 1px solid #444;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .detail-btn:hover {
+            background-color: var(--point-color);
+            border-color: var(--point-color);
+        }
+
+        /* 반응형 모바일 처리 */
+        @media (max-width: 768px) {
+            nav { padding: 20px; }
+            nav ul li { margin-left: 15px; }
+            main { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="works.html" class="active">Works</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Featured Projects</h2>
+        <p class="subtitle">AI와 데이터를 활용하여 도출한 실질적인 비즈니스 성과들입니다.</p>
+
+        <div class="projects-grid">
+            <article class="project-card">
+                <div>
+                    <span class="category">Marketing</span>
+                    <h3>AI 개인화 타겟 광고 캠페인</h3>
+                    <p>AI 알고리즘을 활용하여 고객 행동 데이터를 분석하고, 최적화된 맞춤형 광고 메시지를 전달했습니다.</p>
+                    <div class="achievement">
+                        <span>Key Result</span>
+                        <strong>클릭률(CTR) 20% 상승</strong>
+                    </div>
+                </div>
+                <a href="#" class="detail-btn">자세히 보기</a>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="category">Automation</span>
+                    <h3>보고서 자동 생성 봇 개발</h3>
+                    <p>파이썬을 기반으로 반복적인 데이터 수집 및 문서화 작업을 자동화하여 업무 효율성을 극대화했습니다.</p>
+                    <div class="achievement">
+                        <span>Key Result</span>
+                        <strong>업무 시간 50% 단축</strong>
+                    </div>
+                </div>
+                <a href="#" class="detail-btn">자세히 보기</a>
+            </article>
+
+            <article class="project-card">
+                <div>
+                    <span class="category">Data Analysis</span>
+                    <h3>KOSPI 시황 시각화 대시보드</h3>
+                    <p>Tableau를 활용하여 복잡한 증시 데이터를 한눈에 파악할 수 있는 실시간 인터랙티브 대시보드를 제작했습니다.</p>
+                    <div class="achievement">
+                        <span>Key Result</span>
+                        <strong>데이터 기반 의사결정 지원</strong>
+                    </div>
+                </div>
+                <a href="#" class="detail-btn">자세히 보기</a>
+            </article>
+        </div>
+    </main>
+
+</body>
+</html>
